@@ -1,0 +1,61 @@
+{% extends 'shop/base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="cart-container">
+    <h2>Your Cart 🛒</h2>
+
+    {% if items %}
+    <div class="cart-grid">
+        {% for item in items %}
+        <div class="cart-card">
+            <div class="cart-image">
+                {% if item.product.image %}
+                <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}">
+                {% endif %}
+            </div>
+            
+            <div class="cart-details">
+                <h3>{{ item.product.name }}</h3>
+                <p class="price">₱{{ item.product.price }}</p>
+                
+                <div class="quantity-control">
+                    <span>Quantity:</span>
+                    <div class="qty-buttons">
+                        <a href="{% url 'shop:decrease_quantity' item.id %}" class="qty-btn">➖</a>
+                        <span class="qty-num">{{ item.quantity }}</span>
+                        <a href="{% url 'shop:increase_quantity' item.id %}" class="qty-btn">➕</a>
+                    </div>
+                </div>
+                
+                <p class="item-total">Subtotal: ₱{{ item.product.price|floatformat:2 }}</p>
+                
+                <a href="{% url 'shop:remove_from_cart' item.id %}" class="remove-link">
+                    <button class="remove-btn">🗑 Remove</button>
+                </a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="cart-checkout-section">
+        <div class="final-total">
+            <h3>Total Amount: ₱{{ total }}</h3>
+        </div>
+        
+        <form method="POST" action="{% url 'shop:paypal_payment' %}">
+            {% csrf_token %}
+            <button type="submit" class="paypal-btn">
+                <span>Pay with</span> <span class="paypal-logo">PayPal</span>
+            </button>
+        </form>
+    </div>
+
+    {% else %}
+    <div class="empty-cart">
+        <p>Your cart is empty. 🌸</p>
+        <a href="{% url 'shop:product_list' %}" class="back-btn">Go Shopping</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

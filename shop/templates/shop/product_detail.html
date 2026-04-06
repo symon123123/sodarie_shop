@@ -1,0 +1,42 @@
+{% extends 'shop/base.html' %}
+{% load static %}
+{% block content %}
+<div class="product-detail-container">
+    <div class="product-detail-card">
+        {% if product.image %}
+        <img src="{{ product.image.url }}" alt="{{ product.name }}">
+        {% endif %}
+        
+        <div class="product-info">
+            <h2>{{ product.name }}</h2>
+            <p>{{ product.description }}</p>
+            <h3 class="price">₱{{ product.price }}</h3>
+            <p>Stock: {{ product.stock }}</p>
+            <a href="{% url 'shop:add_to_cart' product.id %}">
+                <button class="add-cart-btn">Add to Cart</button>
+            </a>
+        </div>
+    </div>
+</div>
+
+{% if related_products %}
+<h3>Related Products</h3>
+<div class="product-grid">
+    {% for related in related_products %}
+    <div class="product-card">
+        {% if related.image %}
+        <img src="{{ related.image.url }}" alt="{{ related.name }}">
+        {% endif %}
+        <h3>{{ related.name }}</h3>
+        <p class="price">₱{{ related.price }}</p>
+        <a href="{% url 'shop:product_detail' related.id %}">
+            <button>View Product</button>
+        </a>
+        <a href="{% url 'shop:add_to_cart' related.id %}">
+            <button>Add to Cart</button>
+        </a>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+{% endblock %}

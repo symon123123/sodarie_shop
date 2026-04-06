@@ -1,0 +1,38 @@
+{% extends 'shop/base.html' %}
+
+{% block content %}
+<div class="order-detail-container">
+    <div class="order-header">
+        <h2>Order #{{ order.id }}</h2>
+        <p class="order-date">Placed on: {{ order.created_at|date:"F d, Y" }}</p>
+    </div>
+
+    <div class="order-items">
+        <h3>Items Purchased:</h3>
+        <table class="order-table">
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Qty x Price</th>
+                    <th>Subtotal</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in items %}
+                <tr>
+                    <td>{{ item.product.name }}</td>
+                    <td>{{ item.quantity }} x ₱{{ item.price }}</td>
+                    <td>₱{{ item.total_item_price }}</td> </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="order-summary">
+        <div class="total-row">
+            <span>Grand Total:</span>
+            <span class="total-amount">₱{{ order.total_price }}</span>
+        </div>
+    </div>
+</div>
+{% endblock %}

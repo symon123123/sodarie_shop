@@ -1,0 +1,38 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sodarie Flower & Bake Shop 🌸</title>
+    <link rel="stylesheet" href="{% static 'shop/css/style.css' %}">
+</head>
+<body>
+
+<header>
+    <h1>🌸 Sodarie Flower & Bake Shop</h1>
+    <nav>
+        <a href="{% url 'shop:product_list' %}">🏠 Shop</a>
+        <a href="{% url 'shop:cart' %}">🛒 Cart</a>
+        <a href="{% url 'shop:order_history' %}">📦 My Orders</a>
+        
+        <a href="{% url 'accounts:logout' %}">Logout</a>
+    </nav>
+</header>
+
+<div class="container">
+    {% block back_button %}
+        {% if request.path != '/' %}
+            <a href="javascript:history.back()" class="back-btn">⬅ Back</a>
+        {% endif %}
+    {% endblock %}
+
+    {% block content %}{% endblock %}
+</div>
+
+<footer>
+    <p>© 2026 Sodarie Flower & Bake Shop 🍰🌷</p>
+</footer>
+
+</body>
+</html>

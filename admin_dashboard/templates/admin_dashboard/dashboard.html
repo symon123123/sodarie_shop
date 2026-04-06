@@ -1,0 +1,131 @@
+{% extends 'admin_dashboard/base.html' %}
+
+{% block page_title %}Dashboard Overview{% endblock %}
+
+{% block content %}
+<div class="stats-grid">
+    <div class="stat-card">
+        <h4>Total Products</h4>
+        <div class="stat-number">{{ total_products }}</div>
+    </div>
+    <div class="stat-card">
+        <h4>Total Categories</h4>
+        <div class="stat-number">{{ total_categories }}</div>
+    </div>
+    <div class="stat-card">
+        <h4>Total Orders</h4>
+        <div class="stat-number">{{ total_orders }}</div>
+    </div>
+    <div class="stat-card">
+        <h4>Total Users</h4>
+        <div class="stat-number">{{ total_users }}</div>
+    </div>
+    <div class="stat-card">
+        <h4>Total Sales</h4>
+        <div class="stat-number">₱{{ total_sales|floatformat:2 }}</div>
+    </div>
+    <div class="stat-card">
+        <h4>Pending Orders</h4>
+        <div class="stat-number">{{ pending_orders }}</div>
+    </div>
+</div>
+
+<div class="card-container">
+    <div class="card">
+        <h3>Recent Orders</h3>
+        {% if recent_orders %}
+        <table class="data-table" style="width: 100%;">
+            <thead>
+                <tr>
+                    <th>Order #</th>
+                    <th>User</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for order in recent_orders %}
+                <tr>
+                    <td>{{ order.id }}</td>
+                    <td>{{ order.user.username }}</td>
+                    <td>₱{{ order.total_price }}</td>
+                    <td>{{ order.status }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p>No orders yet.</p>
+        {% endif %}
+    </div>
+    
+    <div class="card">
+        <h3>Low Stock Products</h3>
+        {% if low_stock %}
+        <table class="data-table" style="width: 100%;">
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Stock</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for product in low_stock %}
+                <tr>
+                    <td>{{ product.name }}</td>
+                    <td style="color: red;">{{ product.stock }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p>All products have sufficient stock.</p>
+        {% endif %}
+    </div>
+    
+    <div class="card">
+        <h3>Recent Users</h3>
+        {% if recent_users %}
+        <table class="data-table" style="width: 100%;">
+            <thead>
+                <tr>
+                    <th>Username</th>
+                    <th>Joined</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for user in recent_users %}
+                <tr>
+                    <td>{{ user.username }}</td>
+                    <td>{{ user.date_joined|date:"M d, Y" }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p>No users yet.</p>
+        {% endif %}
+    </div>
+</div>
+
+<div class="section-title">
+    <h2>Quick Actions</h2>
+</div>
+<div class="card-container">
+    <div class="card">
+        <h3>Add New Product</h3>
+        <p>Add a new product to your store</p>
+        <a href="{% url 'admin_dashboard:model_add' model_name='product' %}" class="btn btn-primary">Add Product</a>
+    </div>
+    <div class="card">
+        <h3>Add New Category</h3>
+        <p>Create a new product category</p>
+        <a href="{% url 'admin_dashboard:model_add' model_name='category' %}" class="btn btn-primary">Add Category</a>
+    </div>
+    <div class="card">
+        <h3>View All Orders</h3>
+        <p>Manage customer orders</p>
+        <a href="{% url 'admin_dashboard:model_list' model_name='order' %}" class="btn btn-primary">View Orders</a>
+    </div>
+</div>
+{% endblock %}

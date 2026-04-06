@@ -1,0 +1,23 @@
+{% extends 'shop/base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="success-container">
+    <div class="success-card">
+        <div class="success-icon">🎉</div>
+        <h2>Order Successful!</h2>
+        <p class="success-msg">Thank you for your purchase. Your treats are being prepared with love! 🌸</p>
+        
+        <div class="order-info-box">
+            <p><strong>Order ID:</strong> #{{ order.id }}</p>
+            <p><strong>Total Paid:</strong> ₱{{ order.total_price }}</p>
+        </div>
+
+        <div class="success-actions">
+            <a href="{% url 'shop:product_list' %}" class="back-btn">Back to Shop</a>
+            
+            <a href="{% url 'shop:order_history' %}" class="view-history-link">View My Orders</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

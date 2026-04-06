@@ -1,0 +1,39 @@
+{% extends 'shop/base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="history-container">
+    <h2>My Orders 📦</h2>
+
+    {% if orders %}
+    <div class="orders-grid">
+        {% for order in orders %}
+        <div class="order-card">
+            <div class="order-card-header">
+                <h3>Order #{{ order.id }}</h3>
+                <span class="status-badge status-{{ order.status|lower }}">
+                    {{ order.status }}
+                </span>
+            </div>
+            
+            <div class="order-card-body">
+                <p><strong>Date:</strong> {{ order.created_at|date:"M d, Y" }}</p>
+                <p class="order-total"><strong>Total:</strong> ₱{{ order.total_price }}</p>
+            </div>
+
+            <div class="order-card-footer">
+                <a href="{% url 'shop:order_detail' order.id %}" class="view-details-btn">
+                    View Full Details
+                </a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <p>You haven't placed any orders yet. Time for some cake? 🍰</p>
+        <a href="{% url 'shop:product_list' %}" class="back-btn">Start Shopping</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

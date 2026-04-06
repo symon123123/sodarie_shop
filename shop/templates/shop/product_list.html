@@ -1,0 +1,54 @@
+{% extends 'shop/base.html' %}
+{% load static %}
+
+{% block back_button %}{% endblock %}
+
+{% block content %}
+<div class="search-container" style="text-align: center; margin-bottom: 30px;">
+    <form method="GET">
+        <input type="text" name="search" placeholder="Search products..." value="{{ request.GET.search }}">
+        
+        <select name="category">
+            <option value="">All Categories</option>
+            {% for category in categories %}
+            <option value="{{ category.id }}" {% if request.GET.category == category.id|stringformat:"s" %}selected{% endif %}>
+                {{ category.name }}
+            </option>
+            {% endfor %}
+        </select>
+        
+        <button type="submit">Search</button>
+    </form>
+</div>
+
+<h2 style="text-align: center;">Our Products</h2>
+
+<div class="product-grid">
+    {% for product in products %}
+    <div class="product-card">
+        {% if product.image %}
+            <img src="{{ product.image.url }}" alt="{{ product.name }}">
+        {% else %}
+            <div style="height: 180px; background: #eee; border-radius: 10px; display: flex; align-items: center; justify-content: center;">🌸</div>
+        {% endif %}
+
+        <h3>{{ product.name }}</h3>
+        <p style="font-size: 0.9rem; color: #666;">{{ product.description|truncatewords:8 }}</p>
+        <p class="price">₱{{ product.price }}</p>
+
+        <div class="product-actions" style="display: flex; gap: 10px; margin-top: auto; padding-top: 10px;">
+            <a href="{% url 'shop:product_detail' product.id %}" style="flex: 1; text-decoration: none;">
+                <button type="button" style="width: 100%; background: #eee; color: #333;">Details</button>
+            </a>
+            
+            <form action="{% url 'shop:add_to_cart' product.id %}" method="POST" style="flex: 1; margin: 0;">
+                {% csrf_token %}
+                <button type="submit" style="width: 100%;">Add to Cart</button>
+            </form>
+        </div>
+    </div>
+    {% empty %}
+        <p style="text-align: center; grid-column: 1 / -1;">No products found. 🌸</p>
+    {% endfor %}
+</div>
+{% endblock %}

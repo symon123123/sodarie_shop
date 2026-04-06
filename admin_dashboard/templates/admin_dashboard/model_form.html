@@ -1,0 +1,36 @@
+{% extends 'admin_dashboard/base.html' %}
+
+{% block content %}
+<div style="max-width: 600px; margin: 40px auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 5px 20px rgba(0,0,0,0.1);">
+    <h2>{% if is_edit %}Edit{% else %}Add New{% endif %} {{ model_name|title }}</h2>
+    <hr style="border: 0; border-top: 1px solid #eee; margin-bottom: 25px;">
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        {% for field in fields %}
+        <div style="margin-bottom: 15px;">
+            <label style="display: block; margin-bottom: 5px; font-weight: bold;">{{ field.verbose_name|title }}</label>
+            
+            {% if field.type == 'select' %}
+                <select name="{{ field.name }}" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 6px;">
+                    <option value="">---------</option>
+                    {% for opt in field.related_objects %}
+                        <option value="{{ opt.id }}" {% if field.value_id == opt.id %}selected{% endif %}>{{ opt }}</option>
+                    {% endfor %}
+                </select>
+            {% elif field.type == 'file' %}
+                <input type="file" name="{{ field.name }}" style="width: 100%;">
+                {% if field.value %}<p style="font-size: 0.8rem; color: #666;">Current: {{ field.value }}</p>{% endif %}
+            {% else %}
+                <input type="text" name="{{ field.name }}" value="{{ field.value|default:'' }}" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 6px;">
+            {% endif %}
+        </div>
+        {% endfor %}
+
+        <div style="margin-top: 25px;">
+            <button type="submit" style="background: #ff6b81; color: white; border: none; padding: 12px 25px; border-radius: 6px; font-weight: bold; cursor: pointer;">Save Changes</button>
+            <a href="{% url 'admin_dashboard:model_list' model_name=model_name %}" style="margin-left: 10px; color: #888; text-decoration: none;">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}
